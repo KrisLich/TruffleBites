@@ -7,7 +7,7 @@ A Windows desktop app for keeping track of the movies you've watched, built on y
 ![Windows](https://img.shields.io/badge/platform-Windows-0078D4)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-![Watched list](docs/images/watched.png)
+![Rated list](docs/images/Rated.png)
 
 ## Features
 
@@ -21,7 +21,7 @@ A Windows desktop app for keeping track of the movies you've watched, built on y
 
 | Compare | Rating knob |
 |---|---|
-| ![Compare](docs/images/compare.png) | ![Knob](docs/images/knob.png) |
+| ![Compare](docs/images/Compare.png) | ![Knob](docs/images/Knob.png) |
 
 ## Getting started
 
@@ -107,4 +107,4 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Contributing: 
 
-commit messages follow [Conventional Commits] (https://www.conventionalcommits.org/).
+commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
