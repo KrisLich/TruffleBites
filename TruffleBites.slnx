@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TruffleBites.Core.Tests/TruffleBites.Core.Tests.csproj" Id="62aadab4-d1bf-487b-bbe1-85b708ca0004" />
+  <Project Path="TruffleBites.Core/TruffleBites.Core.csproj" />
+  <Project Path="TruffleBites.Infrastructure/TruffleBites.Infrastructure.csproj" Id="a96f79e3-201d-4e89-aa49-0a11df5083ed" />
+  <Project Path="TruffleBites.UI/TruffleBites.UI.csproj" />
+</Solution>

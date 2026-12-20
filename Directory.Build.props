@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Product>TruffleBites</Product>
+    <Authors>YOUR NAME</Authors>
+    <Copyright>Copyright (c) 2026 YOUR NAME</Copyright>
+    <RepositoryUrl>https://github.com/YOUR-USER/TruffleBites</RepositoryUrl>
+  </PropertyGroup>
+</Project>
