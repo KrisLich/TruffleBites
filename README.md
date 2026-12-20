@@ -107,4 +107,4 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Contributing: 
 
-commit messages follow [Conventional Commits] (https://www.conventionalcommits.org/).
+commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
