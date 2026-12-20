@@ -1,0 +1,38 @@
+﻿<Application x:Class="TruffleBites.UI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TruffleBites.UI"
+             xmlns:ui='http://schemas.lepo.co/wpfui/2022/xaml'>
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <LinearGradientBrush x:Key="TitleBarBrush"
+                                 StartPoint="0,0"
+                                 EndPoint="1,0">
+                <GradientStop Color="#558B5CF6"
+                              Offset="0" />
+                <GradientStop Color="#228B5CF6"
+                              Offset="0.45" />
+                <GradientStop Color="#008B5CF6"
+                              Offset="1" />
+            </LinearGradientBrush>
+            <Style x:Key="CardBorderStyle"
+                   TargetType="Border">
+                <Setter Property="Padding"
+                        Value="20" />
+                <Setter Property="CornerRadius"
+                        Value="8" />
+                <Setter Property="BorderThickness"
+                        Value="1" />
+                <Setter Property="Background"
+                        Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush"
+                        Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

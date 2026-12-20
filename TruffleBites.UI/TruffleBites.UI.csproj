@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>    
+	<Version>0.4.4</Version>
+	<ApplicationIcon>trufflebites-logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\TMDB_Asset2.png" />
+    <None Remove="Assets\TMDB_Asset3.png" />
+    <None Remove="Assets\trufflebites-logo.png" />
+    <None Remove="Assets\trufflebites-logo.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="trufflebites-logo.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\trufflebites-logo.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm"/>
+    <PackageReference Include="Microsoft.Extensions.Hosting"/>
+    <PackageReference Include="SharpVectors"/>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData"/>
+    <PackageReference Include="System.Text.Json"/>
+    <PackageReference Include="WPF-UI"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TruffleBites.Core\TruffleBites.Core.csproj" />
+    <ProjectReference Include="..\TruffleBites.Infrastructure\TruffleBites.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\TMDB_Asset2.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\TMDB_Asset3.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\trufflebites-logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\trufflebites-logo.svg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
+</Project>

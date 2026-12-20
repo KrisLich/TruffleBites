@@ -1,0 +1,9 @@
+﻿<Page x:Class="TruffleBites.UI.Features.Directors.DirectorsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:people="clr-namespace:TruffleBites.UI.Features.People"
+      ScrollViewer.CanContentScroll="False"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      Title="Directors">
+    <people:FilmographyView />
+</Page>

@@ -1,0 +1,24 @@
+﻿<UserControl x:Class="TruffleBites.UI.Controls.HeartIcon"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             FontSize="16">
+    <!-- Reads IsFavorite from whatever it is placed in (a row, a card, the details window). -->
+    <ui:SymbolIcon Symbol="Heart24"
+                   Filled="{Binding IsFavorite}"
+                   FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=UserControl}}">
+        <ui:SymbolIcon.Style>
+            <Style TargetType="ui:SymbolIcon">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsFavorite}"
+                                 Value="True">
+                        <Setter Property="Foreground"
+                                Value="#E8527A" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ui:SymbolIcon.Style>
+    </ui:SymbolIcon>
+</UserControl>

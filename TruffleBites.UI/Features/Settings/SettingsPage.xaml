@@ -1,0 +1,116 @@
+﻿<Page x:Class="TruffleBites.UI.Features.Settings.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      ScrollViewer.CanContentScroll="False"
+      Title="Settings">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  PreviewMouseWheel="OnPreviewMouseWheel">
+        <StackPanel Margin="24,0,24,24"
+                    MaxWidth="720"
+                    HorizontalAlignment="Left">
+
+            <TextBlock Text="Settings"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+
+            <TextBlock Text="{Binding StatusMessage}"
+                       Margin="0,8,0,0"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Margin="0,8,0,0"
+                       TextWrapping="Wrap"
+                       Foreground="IndianRed" />
+
+            <!-- Account -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Margin="0,16,0,0">
+                <DockPanel>
+                    <ui:Button DockPanel.Dock="Right"
+                               Content="Sign out"
+                               VerticalAlignment="Center"
+                               Command="{Binding SignOutCommand}" />
+                    <StackPanel>
+                        <TextBlock Text="Account"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding AccountName}"
+                                   FontSize="16"
+                                   Margin="0,6,0,0" />
+                        <TextBlock Text="{Binding AccountUsername}"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- TMDB key -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="TMDB API key"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding KeyDisplay}"
+                               FontFamily="Consolas"
+                               Margin="0,6,0,0" />
+                    <TextBlock Text="{Binding KeySource}"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <StackPanel Orientation="Horizontal"
+                                Margin="0,12,0,0">
+                        <ui:Button Content="Change..."
+                                   Margin="0,0,8,0"
+                                   Command="{Binding ChangeKeyCommand}" />
+                        <ui:Button Content="Test"
+                                   Margin="0,0,8,0"
+                                   Command="{Binding TestKeyCommand}" />
+                        <ui:Button Content="Remove"
+                                   Command="{Binding RemoveKeyCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Data -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Data and cache"
+                               FontWeight="SemiBold" />
+                    <TextBlock Margin="0,6,0,0"
+                               Text="{Binding CacheSizeText, StringFormat='Saved movie details: {0}'}" />
+                    <StackPanel Orientation="Horizontal"
+                                Margin="0,12,0,0">
+                        <ui:Button Content="Clear cache"
+                                   Margin="0,0,8,0"
+                                   Command="{Binding ClearCacheCommand}" />
+                        <ui:Button Content="Open data folder"
+                                   Command="{Binding OpenDataFolderCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Help -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="Help"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding VersionText}"
+                               Margin="0,6,0,0"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <TextBlock TextWrapping="Wrap"
+                               FontSize="12"
+                               Margin="0,2,0,0"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Text="If something goes wrong, the data folder also holds crash.log." />
+                    <ui:Button Content="Copy diagnostic info"
+                               Margin="0,12,0,0"
+                               HorizontalAlignment="Left"
+                               Command="{Binding CopyDiagnosticsCommand}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

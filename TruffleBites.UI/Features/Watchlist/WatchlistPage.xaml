@@ -1,0 +1,191 @@
+﻿<Page x:Class="TruffleBites.UI.Features.Watchlist.WatchlistPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:controls="clr-namespace:TruffleBites.UI.Controls"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      ScrollViewer.CanContentScroll="False"
+      Title="Watchlist">
+
+    <Grid Margin="24,0,24,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0"
+                   Margin="0,5,0,16">
+            <StackPanel DockPanel.Dock="Right"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <TextBlock Text="{Binding DetailsProgress}"
+                           FontSize="12"
+                           Margin="0,0,12,0"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                <ui:ProgressRing IsIndeterminate="True"
+                                 Width="20"
+                                 Height="20"
+                                 Margin="0,0,12,0"
+                                 Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}" />
+                <ui:TextBox Width="220"
+                            Margin="0,0,8,0"
+                            PlaceholderText="Search title, genre or director..."
+                            Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged, Delay=350}" />
+                <ui:Button Content="Refresh"
+                           Icon="{ui:SymbolIcon ArrowClockwise24}"
+                           Margin="0,0,8,0"
+                           Command="{Binding LoadCommand}" />
+                <ui:Button Content="Tags"
+                           Icon="{ui:SymbolIcon Tag24}"
+                           Margin="0,0,8,0"
+                           Command="{Binding EditTagsCommand}" />
+                <ui:Button Content="Remove"
+                           Icon="{ui:SymbolIcon Delete24}"
+                           Command="{Binding RemoveSelectedCommand}" />
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Watchlist"
+                           FontSize="28"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                <TextBlock Text="{Binding CountText}"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+        </DockPanel>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="IndianRed"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <DataGrid Grid.Row="2"
+                  ItemsSource="{Binding Movies}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  SelectedItem="{Binding SelectedMovie, Mode=TwoWay}"
+                  VirtualizingPanel.VirtualizationMode='Recycling'
+                  MouseDoubleClick="OnGridDoubleClick">
+
+            <DataGrid.Resources>
+                <Style x:Key="CenteredCell"
+                       TargetType="TextBlock">
+                    <Setter Property="VerticalAlignment"
+                            Value="Center" />
+                    <Setter Property="TextWrapping"
+                            Value="Wrap" />
+                </Style>
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header=""
+                                        Width="72"
+                                        CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding PosterUri}"
+                                   Height="84"
+                                   Margin="4"
+                                   Stretch="Uniform"
+                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Fav"
+                                        Width="56"
+                                        SortMemberPath="IsFavorite">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ui:Button Appearance="Transparent"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       ToolTip="Favorite"
+                                       Command="{Binding DataContext.ToggleFavoriteCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                       CommandParameter="{Binding}">
+                                <controls:HeartIcon />
+                            </ui:Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Title"
+                                    Binding="{Binding Title}"
+                                    Width="*"
+                                    ElementStyle="{StaticResource CenteredCell}" />
+                <DataGridTextColumn Header="Year"
+                                    Binding="{Binding Year}"
+                                    Width="70"
+                                    ElementStyle="{StaticResource CenteredCell}" />
+                <DataGridTextColumn Header="Genres"
+                                    Binding="{Binding Genres}"
+                                    Width="170"
+                                    ElementStyle="{StaticResource CenteredCell}" />
+                <DataGridTextColumn Header="Director"
+                                    Binding="{Binding Director}"
+                                    Width="130"
+                                    ElementStyle="{StaticResource CenteredCell}" />
+                <DataGridTextColumn Header="Runtime"
+                                    Binding="{Binding RuntimeText}"
+                                    SortMemberPath="RuntimeMinutes"
+                                    Width="90"
+                                    ElementStyle="{StaticResource CenteredCell}" />
+                <DataGridTemplateColumn Header="Tags"
+                                        Width="170"
+                                        SortMemberPath="TagsText">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ItemsControl ItemsSource="{Binding TagChips}"
+                                          VerticalAlignment="Center"
+                                          Margin="2">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Background}"
+                                                CornerRadius="4"
+                                                Padding="7,2"
+                                                Margin="0,2,4,2">
+                                            <TextBlock Text="{Binding Name}"
+                                                       FontSize="12"
+                                                       Foreground="{Binding Foreground}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="TMDB"
+                                    Binding="{Binding CommunityRating, StringFormat=F1}"
+                                    Width="100"
+                                    ElementStyle="{StaticResource CenteredCell}" />
+                <DataGridTemplateColumn Header="My rating"
+                                        Width="100"
+                                        CanUserSort="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ui:Button Content="Rate"
+                                       MinWidth="64"
+                                       HorizontalAlignment="Left"
+                                       VerticalAlignment="Center"
+                                       Margin="4"
+                                       ToolTip="Rate this movie and move it to Watched"
+                                       Command="{Binding DataContext.RateCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                       CommandParameter="{Binding}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

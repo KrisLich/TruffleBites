@@ -1,0 +1,150 @@
+﻿<Page x:Class="TruffleBites.UI.Features.AddMovie.AddMoviePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:core="clr-namespace:TruffleBites.Core.Domain;assembly=TruffleBites.Core"
+      xmlns:controls="clr-namespace:TruffleBites.UI.Controls"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      ScrollViewer.CanContentScroll="False"
+      Title="Add movie">
+
+    <Grid Margin="24,0,24,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0"
+                    Margin="0,5,0,16">
+            <TextBlock Text="Add a movie"
+                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                       FontSize="28"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="Search for a movie and rate it. On TMDB, rating a movie is what adds it to your list."
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <DockPanel Grid.Row="1"
+                   Margin="0,0,0,16">
+            <ui:Button DockPanel.Dock="Right"
+                       Content="Search"
+                       Appearance="Primary"
+                       Margin="12,0,0,0"
+                       Command="{Binding SearchCommand}" />
+            <ui:TextBox PlaceholderText="Search for a movie..."
+                        Text="{Binding Query, UpdateSourceTrigger=PropertyChanged, Delay=350}">
+                <ui:TextBox.InputBindings>
+                    <KeyBinding Key="Enter"
+                                Command="{Binding SearchCommand}" />
+                </ui:TextBox.InputBindings>
+            </ui:TextBox>
+        </DockPanel>
+
+        <ScrollViewer Grid.Row="2"
+                      x:Name="ResultsScroll"
+                      VerticalScrollBarVisibility="Auto"
+                      PreviewMouseWheel="OnResultsPreviewMouseWheel">
+            <ItemsControl ItemsSource="{Binding Results}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,12,10"
+                                Padding="12"
+                                CornerRadius="8"
+                                BorderThickness="1"
+                                MouseLeftButtonDown="OnCardMouseDown"
+                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0"
+                                        Width="64"
+                                        Height="96"
+                                        CornerRadius="6"
+                                        Margin="0,0,16,0"
+                                        Background="{DynamicResource ControlFillColorDefaultBrush}">
+                                    <Image Source="{Binding PosterUri}"
+                                           Stretch="UniformToFill"
+                                           RenderOptions.BitmapScalingMode="HighQuality" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1"
+                                            VerticalAlignment="Center">
+                                    <DockPanel>
+                                        <ui:Button DockPanel.Dock="Right"
+                                                   Appearance="Transparent"
+                                                   Padding="6"
+                                                   Margin="8,0,0,0"
+                                                   ToolTip="Favorite"
+                                                   Command="{Binding ToggleFavoriteCommand}">
+                                            <controls:HeartIcon />
+                                        </ui:Button>
+                                        <TextBlock Text="{Binding Heading}"
+                                                   FontSize="16"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                    </DockPanel>
+
+                                    <TextBlock Text="{Binding RatedText}"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                               Visibility="{Binding IsRated, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <TextBlock Text="{Binding Overview}"
+                                               TextWrapping="Wrap"
+                                               TextTrimming="CharacterEllipsis"
+                                               MaxHeight="52"
+                                               Margin="0,4,0,0"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2"
+                                            Width="170"
+                                            Margin="16,0,0,0"
+                                            VerticalAlignment="Center">
+
+                                    <TextBlock Text="On your watchlist"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                               Visibility="{Binding IsOnWatchlist, Converter={StaticResource BoolToVisibility}}" />
+
+                                    <ui:Button Content="{Binding RateButtonText}"
+                                               Appearance="Primary"
+                                               HorizontalAlignment="Stretch"
+                                               Margin="0,8,0,0"
+                                               Command="{Binding RateCommand}" />
+
+                                    <ui:Button Content="{Binding WatchlistButtonText}"
+                                               HorizontalAlignment="Stretch"
+                                               Margin="0,6,0,0"
+                                               Command="{Binding ToggleWatchlistCommand}" />
+
+                                    <TextBlock Text="{Binding Status}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,6,0,0"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2"
+                   Text="{Binding StatusMessage}"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Grid>
+</Page>
